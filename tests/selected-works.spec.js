@@ -129,7 +129,7 @@ test('lyric disclosure and translation switches preserve the active audio and ma
   });
   const lyrics = page.locator('#affizieren .selected-lyrics');
   await lyrics.locator('summary').click();
-  await expect(lyrics.locator('.selected-lyrics-caption')).toHaveText('中国語原詞の日本語訳');
+  await expect(lyrics.locator('.selected-lyrics-caption')).toHaveText('歌詞の日本語訳');
   await expect(lyrics.locator('.selected-lyrics-stanza').first()).toContainText('私の記憶は退屈な映画のよう');
   for (const lang of ['zh','en','ja']) {
     await lyrics.locator(`[data-lyrics-lang="${lang}"]`).click();
@@ -148,4 +148,53 @@ test('lyric disclosure and translation switches preserve the active audio and ma
   expect(current.time).toBeGreaterThanOrEqual(initial.time);
   expect(current.paused).toBe(false);
   await expect(page.locator('.selected-work .is-playing')).toHaveCount(1);
+});
+
+test('fresh private context opens Japanese lyrics on mobile with working detail links and resources', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, locale: 'en-GB', viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true });
+  const errors = [];
+  const origin = new URL(baseURL).origin;
+  const page = await context.newPage();
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('response', response => {
+    if (new URL(response.url()).origin === origin && response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
+  });
+  page.on('requestfailed', request => {
+    const failure = request.failure()?.errorText || '';
+    if (new URL(request.url()).origin === origin && !failure.includes('ERR_ABORTED')) errors.push(`${failure} ${request.url()}`);
+  });
+  try {
+    expect(await context.cookies()).toEqual([]);
+    await openPortfolio(page, '?lang=ja');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+    await expect(page.locator('.selected-lyrics-intro')).toHaveText('歌詞は主に中国語で、一部に英語を使用しています。日本語訳・英訳もご覧いただけます。');
+    await expect(page.locator('.selected-lyrics[open]')).toHaveCount(0);
+    for (const track of ['affizieren', 'orchid', 'he-and-me']) {
+      const lyrics = page.locator(`#${track} .selected-lyrics`);
+      await lyrics.locator('summary').click();
+      await expect(lyrics.locator('[data-lyrics-lang="ja"]')).toHaveAttribute('aria-pressed', 'true');
+      await expect(lyrics.locator('.selected-lyrics-caption')).toHaveText('歌詞の日本語訳');
+      for (const lang of ['zh', 'en', 'ja']) {
+        await lyrics.locator(`[data-lyrics-lang="${lang}"]`).click();
+        await expect(lyrics.locator('.selected-lyrics-stanza').first()).toBeVisible();
+        await expect(lyrics.locator('.selected-lyrics-reading section h3')).toHaveText(['Part 1', 'Part 2']);
+        await expect(lyrics.locator('.selected-lyrics-status')).toBeEmpty();
+        await expect(lyrics.locator('.selected-lyrics-pending')).toHaveCount(0);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      }
+      await lyrics.locator('summary').click();
+    }
+    await expect.poll(() => page.locator('.selected-work audio').evaluateAll(nodes => nodes.every(a => a.readyState >= 1 && Number.isFinite(a.duration) && !a.error))).toBe(true);
+    for (const [track, route] of [['affizieren', 'track-04'], ['orchid', 'track-orchid'], ['he-and-me', 'track-02']]) {
+      await page.locator(`#${track} .selected-work-detail`).click();
+      await expect(page).toHaveURL(new RegExp(`${route}\\.html\\?lang=en$`));
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+      await expect(page.locator('h1')).toHaveText(track === 'he-and-me' ? 'He and Me' : track === 'affizieren' ? 'Affizieren' : 'Orchid');
+      await openPortfolio(page, '?lang=ja');
+    }
+    expect(errors).toEqual([]);
+  } finally {
+    await context.close();
+  }
 });
