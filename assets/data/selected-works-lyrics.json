@@ -1,0 +1,753 @@
+{
+  "schema_version": 1,
+  "tracks": {
+    "affizieren": {
+      "source_page": "music/track-04.html",
+      "audio_source": "assets/audio/juke/d535eae92e52004a1b3bdb88eca4f651.mp3",
+      "translations": {
+        "zh": {
+          "status": "available",
+          "sections": [
+            {
+              "heading": "Part 1",
+              "stanzas": [
+                [
+                  "我的回忆像无聊的电影",
+                  "想写下什么却无法动行",
+                  "季节轮转过筛后的身影",
+                  "一直住在你目光消失之地"
+                ],
+                [
+                  "其实一呼一吸毫无意义",
+                  "天井光影总会把我规避",
+                  "在最坏的日子沉入灰底",
+                  "将丑陋一面留在你的眼里"
+                ],
+                [
+                  "既想回到过去魂牵梦萦的地方",
+                  "又想被时间推着大步向前走",
+                  "想看见更多不同的绚烂光景",
+                  "但是哪里看到的都是你"
+                ],
+                [
+                  "只是在我的生命里破开了缺口",
+                  "怎样都无法填满那些空",
+                  "谁能想到那一面竟是最后",
+                  "只是胃不断抽动 不断疼痛"
+                ],
+                [
+                  "在沉淀的回忆中一直呆在一起",
+                  "定格在冗长的无数瞬间里",
+                  "愿景如纸一般破碎在雨里",
+                  "而我想不再迷离 不再心悸"
+                ],
+                [
+                  "噢…",
+                  "尚未停下的雨"
+                ]
+              ]
+            },
+            {
+              "heading": "Part 2",
+              "stanzas": [
+                [
+                  "又一个做过的梦消失了",
+                  "那些既视感也是幻觉吗",
+                  "只是如果转身回头望去",
+                  "还有什么事能够拥有意义"
+                ],
+                [
+                  "三个秋天的长度已经足矣",
+                  "遗憾对转瞬即逝的青春像是梦呓",
+                  "只能弹奏着你偏爱的曲调",
+                  "跌跌撞撞跑向未来不知是否有你"
+                ],
+                [
+                  "呼出灰色气体之后的夜里",
+                  "像改掉惯用左手一般的将我忘记",
+                  "总有一天连诞辰也想不起",
+                  "那种气味可真是令人悲戚"
+                ],
+                [
+                  "只是在我的生命里破开了缺口",
+                  "不知何处搁置却肆意翻涌",
+                  "紧缩的心脏依旧照常聒噪",
+                  "我却只是低俯着 无视喧闹"
+                ],
+                [
+                  "在沉淀的回忆中一直呆在一起",
+                  "在朝思暮想的泛黄照片里",
+                  "所有遗憾的身旁都没有你",
+                  "只是很想触碰你 触碰到你"
+                ],
+                [
+                  "到最后也拥抱着不成熟的心意",
+                  "即使已经在最遥远的距离",
+                  "你是不想放弃的我的败笔",
+                  "海潮声又淹没了 我的雨季"
+                ]
+              ]
+            }
+          ]
+        },
+        "en": {
+          "status": "available",
+          "sections": [
+            {
+              "heading": "Part 1",
+              "stanzas": [
+                [
+                  "My memories play like a tedious film,",
+                  "I try to write them down, yet nothing moves.",
+                  "The seasons sift through the silhouettes,",
+                  "Still living where your gaze once faded."
+                ],
+                [
+                  "Each breath feels stripped of meaning,",
+                  "The skylight and its shifting light avoid me.",
+                  "On the worst of days I sink into the ash,",
+                  "Leaving my ugliness in your eyes."
+                ],
+                [
+                  "I long to return to the place my soul still haunts,",
+                  "Yet I want time to push me forward in great strides.",
+                  "I wish to see visions in colours I haven't known,",
+                  "But everywhere I look, it is always you."
+                ],
+                [
+                  "A crack opened quietly in my life,",
+                  "No matter how, it cannot be filled.",
+                  "Who could have known that moment was the last,",
+                  "Only the stomach twisting, aching without end."
+                ],
+                [
+                  "We stayed together in memories that settled,",
+                  "Frozen in countless lingering frames.",
+                  "Dreamscapes tore like paper in the rain,",
+                  "And I only wished not to waver, not to tremble."
+                ],
+                [
+                  "Oh…",
+                  "The rain has yet to stop."
+                ]
+              ]
+            },
+            {
+              "heading": "Part 2",
+              "stanzas": [
+                [
+                  "Another dream I once had disappears,",
+                  "Were those déjà vus only illusions?",
+                  "If I were to turn around and look back,",
+                  "Is there anything left that still holds meaning?"
+                ],
+                [
+                  "Three autumns in length are more than enough.",
+                  "Regret murmurs through fleeting youth like sleep-talk.",
+                  "All I can do is play the melody you favoured,",
+                  "Stumbling toward a future unsure of your shadow."
+                ],
+                [
+                  "In the night after exhaling gray air,",
+                  "You forget me like abandoning a habitual left hand.",
+                  "One day even my birthday will slip your mind,",
+                  "That scent alone could drown a heart."
+                ],
+                [
+                  "A crack opened quietly in my life,",
+                  "Placed nowhere, yet rising without restraint.",
+                  "My tightened heart still rattles on,",
+                  "While I bend low, ignoring the noise."
+                ],
+                [
+                  "We remained together in memories that settled,",
+                  "Inside yellowed photos I once thought of daily.",
+                  "Beside every regret, you were never there,",
+                  "I only wish to reach you, to reach you once more."
+                ],
+                [
+                  "In the end I hold my childish feelings close,",
+                  "Even across the greatest distance.",
+                  "You are the flaw I cannot give up on,",
+                  "And the tide swallows again my rainy season."
+                ]
+              ]
+            }
+          ]
+        },
+        "ja": {
+          "status": "confirmed",
+          "credit": "作詞：HazezZ",
+          "sections": [
+            {
+              "heading": "Part 1",
+              "stanzas": [
+                [
+                  "私の記憶は退屈な映画のよう",
+                  "何かを書き留めたいのに　身動きさえできない",
+                  "巡る季節の篩にかけられた私の面影は",
+                  "君の眼差しが消えた場所に　今も住みついている"
+                ],
+                [
+                  "本当は　息を吸うことも吐くことも無意味で",
+                  "中庭の光と影はいつも私を避けてゆく",
+                  "最悪の日々には　灰色の底へと沈み",
+                  "醜い一面を君の瞳に残してゆく"
+                ],
+                [
+                  "夢にまで見るあの頃の場所へ帰りたい",
+                  "それでも時に背を押され　大きな歩幅で進んでゆきたい",
+                  "もっと違う　色鮮やかな景色を見たい",
+                  "なのに　どこを見ても君ばかり"
+                ],
+                [
+                  "ただ　私の人生に穴を穿っただけ",
+                  "どうしても埋められない　いくつもの空白",
+                  "あれが最後になるなんて　誰が思っただろう",
+                  "ただ胃が何度も痙攣し　何度も痛む"
+                ],
+                [
+                  "沈殿した記憶の中では　ずっと一緒にいる",
+                  "冗長な　数えきれない瞬間の中で静止したまま",
+                  "思い描いた未来は　紙のように雨の中で破れ散る",
+                  "もう夢うつつでいたくない　もう動悸もいらない"
+                ],
+                [
+                  "ああ……",
+                  "まだ止まない雨"
+                ]
+              ]
+            },
+            {
+              "heading": "Part 2",
+              "stanzas": [
+                [
+                  "またひとつ　かつて見た夢が消えた",
+                  "あの既視感も幻なのだろうか",
+                  "ただ　振り返ってみたところで",
+                  "何にまだ意味があるというのだろう"
+                ],
+                [
+                  "三度の秋という長さは　もう十分だった",
+                  "瞬く間に過ぎゆく青春を惜しむのも　夢の中のうわごとのよう",
+                  "君の好んだ旋律を奏でることしかできず",
+                  "君がいるかもわからない未来へ　つまずきながら駆けてゆく"
+                ],
+                [
+                  "灰色の気体を吐き出したあとの夜に",
+                  "左利きの癖を直すように　私を忘れてゆく",
+                  "いつかは私の誕生日さえ思い出せなくなる",
+                  "あの匂いは　なんとも哀しい"
+                ],
+                [
+                  "ただ　私の人生に穴を穿っただけ",
+                  "置き場もわからぬまま　勝手に波打っている",
+                  "締めつけられた心臓は　相変わらず騒がしく",
+                  "私はただうつむいて　その騒がしさを無視する"
+                ],
+                [
+                  "沈殿した記憶の中では　ずっと一緒にいる",
+                  "朝も夜も思い出す　黄ばんだ写真の中で",
+                  "どの悔いの傍らにも　君はいない",
+                  "ただ君に触れたい　君に触れられたら"
+                ],
+                [
+                  "最後まで　未熟な想いを抱きしめたまま",
+                  "たとえもう　これ以上ないほど遠く離れていても",
+                  "君は私の　消したくない過ち"
+                ],
+                [
+                  "潮騒がまた　私の雨の季節を呑み込んだ"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "orchid": {
+      "source_page": "music/track-orchid.html",
+      "audio_source": "assets/audio/juke/orchid51513.mp3",
+      "translations": {
+        "zh": {
+          "status": "available",
+          "sections": [
+            {
+              "heading": "Part 1",
+              "stanzas": [
+                [
+                  "久久萦绕在心中的过往",
+                  "着迷着为了感到伤感而被创造的想象",
+                  "我到底有什么样的向往？",
+                  "不可能是可抵达的理想"
+                ],
+                [
+                  "即使被逃避的冲动驱使",
+                  "从这里跑出去也是无法抵达任何城市",
+                  "我明明不是个那样的人",
+                  "但我又为什么默然应允"
+                ],
+                [
+                  "已经被弄丢的钥匙",
+                  "被自己关上的退路"
+                ],
+                [
+                  "水流向我应该怎么阻绝？",
+                  "记忆却总是被混乱改头换面真假难解",
+                  "某一种短暂幻想的死结",
+                  "随之捉弄我 背叛我 宣泄"
+                ],
+                [
+                  "一切都归咎于我",
+                  "忙碌、重复、空无一物"
+                ],
+                [
+                  "不在那里、不在那里",
+                  "为了所谓脑袋里明白的道理",
+                  "不合时宜、不合时宜",
+                  "明明下定决心但却无法言意",
+                  "不在那里、不在那里",
+                  "想摧毁一切却无法鼓起勇气",
+                  "不留痕迹、不留痕迹",
+                  "干脆直接用这片空白抹杀我的呼吸"
+                ]
+              ]
+            },
+            {
+              "heading": "Part 2",
+              "stanzas": [
+                [
+                  "无论多么困难都会一直",
+                  "想留下抓痕而目不斜视凝望前方而行",
+                  "不想输才无动于衷而已",
+                  "但到底是为了什么意义？"
+                ],
+                [
+                  "把它埋起来吧我会遗忘",
+                  "让雨水冲刷之后藏在兜帽下转身离场",
+                  "对那些放弃的未来来讲",
+                  "只是排列琴弦上的悲伤 "
+                ],
+                [
+                  "还要我承受多久",
+                  "不行、不够、不想认输"
+                ],
+                [
+                  "不在那里、不在那里",
+                  "为了所谓脑袋里明白的道理",
+                  "不合时宜、不合时宜",
+                  "无数次重复的日常只剩压抑",
+                  "不再提及、不再提及",
+                  "曾经以为那就是梦想的意义",
+                  "不想回忆、不想回忆",
+                  "干脆直接用这片空白抹杀我的呼吸"
+                ]
+              ]
+            }
+          ]
+        },
+        "en": {
+          "status": "available",
+          "sections": [
+            {
+              "heading": "Part 1",
+              "stanzas": [
+                [
+                  "The past that has lingered in my heart for so long",
+                  "Enchanted by fantasies created for the sake of feeling sad",
+                  "What is it that I even long for?",
+                  "Surely not an ideal I could ever reach"
+                ],
+                [
+                  "Even when driven by the urge to escape",
+                  "Running away from here would still lead to no place at all",
+                  "I was never meant to be that kind of person",
+                  "So why is it that I silently gave in?"
+                ],
+                [
+                  "The key already lost",
+                  "The way back I sealed off with my own hands"
+                ],
+                [
+                  "How am I supposed to stop the water rushing toward me?",
+                  "Yet memory is always reshaped by chaos, with truth and falsehood impossible to untangle",
+                  "A dead knot of some fleeting illusion",
+                  "Teases me, betrays me, vents itself through me"
+                ],
+                [
+                  "Everything is blamed on me",
+                  "Busyness, repetition, and nothing at all"
+                ],
+                [
+                  "It isn’t there, it isn’t there",
+                  "For the so-called truths my mind claims to understand",
+                  "Out of place, out of place",
+                  "I had clearly made up my mind, yet still could not put it into words",
+                  "It isn’t there, it isn’t there",
+                  "I want to destroy everything, yet cannot gather the courage",
+                  "Without a trace, without a trace",
+                  "I might as well use this blankness to erase my breath altogether"
+                ]
+              ]
+            },
+            {
+              "heading": "Part 2",
+              "stanzas": [
+                [
+                  "No matter how hard it is, I still keep wanting",
+                  "To leave claw marks behind, to walk on with my eyes fixed straight ahead",
+                  "I am only numb because I do not want to lose",
+                  "But what meaning is any of this for?"
+                ],
+                [
+                  "Bury it, I will forget",
+                  "Let the rain wash over it, then hide beneath my hood and turn away",
+                  "As for those futures I abandoned,",
+                  "They are nothing but sorrow laid out along the strings"
+                ],
+                [
+                  "How much longer must I endure?",
+                  "No, not enough, I do not want to lose"
+                ],
+                [
+                  "It isn’t there, it isn’t there",
+                  "For the so-called truths my mind claims to understand",
+                  "Out of place, out of place",
+                  "All that remains of those endlessly repeated days is suffocation",
+                  "Do not mention it, do not mention it",
+                  "What I once believed to be the meaning of dreams",
+                  "Do not remember it, do not remember it",
+                  "I might as well use this blankness to erase my breath altogether"
+                ]
+              ]
+            }
+          ]
+        },
+        "ja": {
+          "status": "confirmed",
+          "credit": "作詞：HazezZ",
+          "sections": [
+            {
+              "heading": "Part 1",
+              "stanzas": [
+                [
+                  "いつまでも心にまとわりつく過去",
+                  "悲しみを感じるために作り出された空想に　惹かれてしまう",
+                  "僕は一体　何に憧れているのだろう？",
+                  "辿り着けるような理想ではないはずだ"
+                ],
+                [
+                  "逃げ出したい衝動に駆られても",
+                  "ここから駆け出したところで　どこにも辿り着けない",
+                  "僕はそんな人間じゃないはずなのに",
+                  "どうして黙って受け入れてしまうのだろう"
+                ],
+                [
+                  "もう失くしてしまった鍵",
+                  "自分で閉ざした逃げ道",
+                  "僕に向かって流れてくる水を　どう堰き止めればいい？",
+                  "混乱はいつも記憶の姿を変えてしまう　何が本当なのかもわからない"
+                ],
+                [
+                  "束の間の空想が作った　解けない結び目",
+                  "僕を弄び　裏切る――吐き出す",
+                  "すべて僕のせいにされる"
+                ],
+                [
+                  "忙しさ、繰り返し、何もない"
+                ],
+                [
+                  "そこにはない、そこにはない",
+                  "頭ではわかっている理屈のために",
+                  "今じゃない、今じゃない",
+                  "覚悟を決めたはずなのに　言葉にできない"
+                ],
+                [
+                  "そこにはない、そこにはない",
+                  "すべてを壊したいのに　勇気が出ない",
+                  "痕跡を残さず、痕跡を残さず",
+                  "いっそこの空白で　僕の呼吸を消し去って"
+                ]
+              ]
+            },
+            {
+              "heading": "Part 2",
+              "stanzas": [
+                [
+                  "どんなに困難でも　ずっと",
+                  "爪痕を残したくて　脇目も振らず前を見据えて進む",
+                  "負けたくないから　平然としているだけ",
+                  "でも一体　何のためなんだろう？"
+                ],
+                [
+                  "埋めてしまおう　忘れるから",
+                  "雨に洗い流してもらって　フードに隠れ　背を向けて立ち去る",
+                  "手放した幾つもの未来にとって",
+                  "ただ弦の上に並べた悲しみ"
+                ],
+                [
+                  "あとどれだけ耐えればいい？",
+                  "もう無理だ、足りない、負けたくない"
+                ],
+                [
+                  "そこにはない、そこにはない",
+                  "頭ではわかっている理屈のために",
+                  "今じゃない、今じゃない",
+                  "何度も繰り返す日常には　閉塞感だけが残る"
+                ],
+                [
+                  "もう語らない、もう語らない",
+                  "かつてはそれが夢の意味だと思っていた",
+                  "思い出したくない、思い出したくない",
+                  "いっそこの空白で　僕の呼吸を消し去って"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "he-and-me": {
+      "source_page": "music/track-02.html",
+      "audio_source": "assets/audio/juke/HaM51513.mp3",
+      "translations": {
+        "zh": {
+          "status": "available",
+          "sections": [
+            {
+              "heading": "Part 1",
+              "stanzas": [
+                [
+                  "已经变得不爱吃甜食了、",
+                  "将被毁掉的日子一并吞噬",
+                  "两人的影子交叠",
+                  "要是时间能在那天停滞"
+                ],
+                [
+                  "妄言后的数个无言清晨",
+                  "乱窜的情绪还是无可奈何",
+                  "似乎真的不属于我吗",
+                  "旧疾复发的、泛潮明信片"
+                ],
+                [
+                  "只是夜晚落入你眼睛的画面我也回想不起",
+                  "度过满天繁星的冬夜之后要该如何是好？"
+                ],
+                [
+                  "Call my name again",
+                  "Like you used to do",
+                  "两人虽然已经在不同世界里",
+                  "但却越来越能看见你"
+                ],
+                [
+                  "Look into my eyes ",
+                  "With a gentle smile ",
+                  "即使我的爱也依旧留了下来",
+                  "最后也成为了阻碍"
+                ]
+              ]
+            },
+            {
+              "heading": "Part 2",
+              "stanzas": [
+                [
+                  "我们要一直一直一直在一起 你说过",
+                  "单纯的想法像抛开单块的箱头一般",
+                  "我已经离开你了多远的距离？",
+                  "好像一直都在做着梦"
+                ],
+                [
+                  "像普通下午你又弄丢了拨片 那样子",
+                  "想着如果能够赶快送你新的就好了 ",
+                  "梦中的电话却总是拨打不通",
+                  "还有好多话没对你说"
+                ],
+                [
+                  "Call my name again",
+                  "Like you used to do",
+                  "两人虽然已经在不同世界里",
+                  "但却越来越能看见你"
+                ],
+                [
+                  "Begging another embrace ",
+                  "But it never arrives",
+                  "在我的眼睛里长出春天之前",
+                  "请不要离开我的回忆"
+                ],
+                [
+                  "说过要一起看的海 后来我一个人去了",
+                  "在这无法见面的城市里 阴天的骤雨 ",
+                  "即使我不确定什么才是真实的",
+                  "但早已习惯的阵阵刺痛 仍提醒着我"
+                ],
+                [
+                  "于是终于到了遇见我时你的年纪",
+                  "于是又到了不能一起共赴的雨季"
+                ]
+              ]
+            }
+          ]
+        },
+        "en": {
+          "status": "available",
+          "sections": [
+            {
+              "heading": "Part 1",
+              "stanzas": [
+                [
+                  "I don’t crave sweetness anymore",
+                  "All the days meant to be ruined are swallowed whole",
+                  "Our shadows once overlapped",
+                  "If only time had stopped on that day"
+                ],
+                [
+                  "Several silent mornings after reckless words",
+                  "Emotions running wild with nowhere to go",
+                  "Was it truly never mine to keep",
+                  "A relapse of an old illness、a dampened postcard."
+                ],
+                [
+                  "Even the image of night falling into your eyes",
+                  "I can no longer recall",
+                  "After passing through that winter sky full of stars",
+                  "Where am I supposed to go?"
+                ],
+                [
+                  "Call my name again",
+                  "Like you used to do",
+                  "We now live in different worlds",
+                  "Yet I see you more clearly than ever"
+                ],
+                [
+                  "Look into my eyes",
+                  "With a gentle smile",
+                  "Even though my love remained where it was",
+                  "In the end it only became a weight between us"
+                ]
+              ]
+            },
+            {
+              "heading": "Part 2",
+              "stanzas": [
+                [
+                  "You said we would stay together forever and ever",
+                  "A simple thought, stripped bare like a lonely amp without a single effect",
+                  "How far have I already drifted from you?",
+                  "It feels like I have been dreaming all this time"
+                ],
+                [
+                  "Like those ordinary afternoons when you lost your pick again",
+                  "And I wished I could rush one to you right away",
+                  "But in the dream, the call never connects",
+                  "There are still so many things I never said"
+                ],
+                [
+                  "Call my name again",
+                  "Like you used to do",
+                  "We now live in different worlds",
+                  "Yet I see you more clearly than ever"
+                ],
+                [
+                  "Begging another embrace",
+                  "But it never arrives",
+                  "Before spring grows inside my eyes",
+                  "Please don't leave my memories"
+                ],
+                [
+                  "You said we’d see the sea together",
+                  "But I went alone in the end",
+                  "In this city where we were never meant to meet",
+                  "The sudden rain under a grey sky",
+                  "Even if I no longer know what is real",
+                  "The familiar ache still reminds me"
+                ],
+                [
+                  "And now I’ve reached the age you were when you met me",
+                  "And once again it is the rainy season we cannot share"
+                ]
+              ]
+            }
+          ]
+        },
+        "ja": {
+          "status": "confirmed",
+          "credit": "作詞：HazezZ",
+          "sections": [
+            {
+              "heading": "Part 1",
+              "stanzas": [
+                [
+                  "甘いものが好きじゃなくなった、",
+                  "壊された日々も一緒に呑み込んで",
+                  "二人の影が重なって",
+                  "あの日のまま時が止まってくれたら"
+                ],
+                [
+                  "余計なことを言ったあとの　いくつかの無言の朝",
+                  "駆け回る感情は　やっぱりどうにもならない",
+                  "本当に私のものじゃないのかな",
+                  "ぶり返す持病、湿り気を帯びた葉書"
+                ],
+                [
+                  "ただ　夜が君の瞳に落ちる光景さえ　もう思い出せない",
+                  "満天の星の下で冬の夜を過ごしたあと　どうすればいいのだろう？"
+                ],
+                [
+                  "Call my name again",
+                  "Like you used to do",
+                  "二人はもう違う世界にいるのに",
+                  "だんだん君のことが見えてくる"
+                ],
+                [
+                  "Look into my eyes",
+                  "With a gentle smile",
+                  "私の愛さえも残ったままで",
+                  "結局は妨げになった"
+                ]
+              ]
+            },
+            {
+              "heading": "Part 2",
+              "stanzas": [
+                [
+                  "「ずっとずっとずっと一緒にいよう」って　君は言っていた",
+                  "エフェクターを一切通さないアンプヘッドの音のような　単純な考え",
+                  "私は君から　どれほど遠く離れてしまったのだろう？",
+                  "ずっと夢を見ているような気がする"
+                ],
+                [
+                  "何でもない午後に　君がまたピックをなくした時みたいに",
+                  "早く新しいのを渡せたらいいのにと思って",
+                  "夢の中では　何度電話をかけてもつながらない",
+                  "まだ君に話していないことがたくさんある"
+                ],
+                [
+                  "Call my name again",
+                  "Like you used to do",
+                  "二人はもう違う世界にいるのに",
+                  "だんだん君のことが見えてくる"
+                ],
+                [
+                  "Begging another embrace",
+                  "But it never arrives",
+                  "私の瞳に春が芽吹くまで",
+                  "私の記憶からは　いなくならないで"
+                ],
+                [
+                  "一緒に見に行こうと話していた海に　後になって一人で行った",
+                  "君に会えないこの街で　曇り空のにわか雨",
+                  "何が本当なのか　よくわからなくても",
+                  "もう慣れてしまった　時折胸を刺す痛みが　今も思い出させる"
+                ],
+                [
+                  "そうしてようやく　私に出会った頃の君と同じ歳になった",
+                  "そうしてまた　君と一緒には迎えられない雨の季節が来た"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

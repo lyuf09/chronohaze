@@ -164,6 +164,7 @@ CSS_FILES = [
 ]
 
 JS_FILES = [
+    "assets/js/selected-works-lyrics.js",
     "protect-media.js",
     "assets/js/analytics-control.js",
     "assets/js/catalog-pages.js",

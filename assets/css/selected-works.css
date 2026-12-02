@@ -75,3 +75,28 @@ html[lang="ja"] .selected-intro-copy { white-space: pre-line; }
   .selected-live-content { grid-template-columns: 1fr; }
   .selected-live figure { max-width: 220px; }
 }
+
+/* Lyrics stay quiet until requested; their language never controls playback. */
+.selected-lyrics-intro { margin: 16px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.selected-lyrics { margin: 8px 0 16px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.selected-lyrics summary { padding: 12px 0; min-height: 44px; cursor: pointer; color: #4e5a6a; font-size: 14px; line-height: 1.6; }
+.selected-lyrics summary::marker { color: var(--accent); font-size: .8em; }
+.selected-lyrics-body { padding: 4px 0 10px; }
+.selected-lyrics-languages { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 22px; }
+.selected-lyrics-languages button { padding: 8px 0; min-height: 44px; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+.selected-lyrics-languages button[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--accent); }
+.selected-lyrics-status, .selected-lyrics-caption, .selected-lyrics-credit { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.75; }
+.selected-lyrics-status:empty { display: none; }
+.selected-lyrics-reading { max-width: 680px; }
+.selected-lyrics-reading h3 { margin: 24px 0 16px; color: var(--muted); font-family: var(--font-music-sans); font-size: 14px; font-weight: 400; }
+.selected-lyrics-stanza { margin: 0 0 1.5em; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.95; letter-spacing: .015em; }
+.selected-lyrics-reading[lang="en"] .selected-lyrics-stanza { font-family: var(--font-serif-en); font-size: 19px; line-height: 1.65; letter-spacing: .01em; }
+.selected-lyrics-reading[lang="ja"] { font-family: "Chronohaze Sans Latin", "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; }
+.selected-lyrics-reading[lang="zh-CN"] { font-family: var(--font-sans-zh); }
+.selected-lyrics-pending { margin: 20px 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+@media (max-width: 760px) {
+  .selected-lyrics { grid-column: 1 / -1; }
+  .selected-lyrics-languages { gap: 4px 14px; }
+  .selected-lyrics-stanza { font-size: 16px; line-height: 2; }
+  .selected-lyrics-reading[lang="en"] .selected-lyrics-stanza { font-size: 18px; }
+}

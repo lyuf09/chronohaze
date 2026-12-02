@@ -95,3 +95,57 @@ test('Japanese portfolio labels English destinations and preserves tuning credit
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('.music-detail-meta').filter({ hasText: 'Vocaloid tuning' })).toContainText('HazezZ');
 });
+
+test('collapsible lyrics default to each page language and keep per-track choices independent', async ({ page }) => {
+  for (const lang of ['en', 'ja', 'zh']) {
+    await openPortfolio(page, `?lang=${lang}`);
+    await expect(page.locator('.selected-lyrics')).toHaveCount(3);
+    await expect(page.locator('.selected-lyrics[open]')).toHaveCount(0);
+    const summaries = {en:'Read lyrics & translations',ja:'歌詞を見る（日本語訳・中国語原文）',zh:'查看歌词与译文'};
+    await expect(page.locator('.selected-lyrics summary').first()).toHaveText(summaries[lang]);
+    for (const track of ['affizieren', 'orchid', 'he-and-me']) {
+      const section = page.locator(`#${track} .selected-lyrics`);
+      await section.locator('summary').press('Enter');
+      await expect(section.locator(`[data-lyrics-lang="${lang}"]`)).toHaveAttribute('aria-pressed', 'true');
+      await expect(section.locator('.selected-lyrics-stanza').first()).toBeVisible();
+      await expect(section.locator('.selected-lyrics-reading section h3')).toHaveText(['Part 1', 'Part 2']);
+      await section.locator('[data-lyrics-lang="en"]').click();
+      await expect(section.locator('.selected-lyrics-stanza').first()).toBeVisible();
+      await expect(section.locator('.selected-lyrics-stanza').first()).toContainText('\n');
+      await section.locator('summary').press('Enter');
+    }
+    await expect(page).toHaveURL(new RegExp(`lang=${lang}$`));
+  }
+});
+
+test('lyric disclosure and translation switches preserve the active audio and manual lyric language', async ({ page }) => {
+  await openPortfolio(page, '?lang=ja');
+  await player(page).first().locator('button').click();
+  await expect.poll(() => page.evaluate(() => window.ChronohazeShared.persistentAudioController.audio.currentTime)).toBeGreaterThan(.2);
+  const initial = await page.evaluate(() => {
+    const a = window.ChronohazeShared.persistentAudioController.audio;
+    window.__lyricsAudioIdentity = a;
+    return {src:a.src,time:a.currentTime};
+  });
+  const lyrics = page.locator('#affizieren .selected-lyrics');
+  await lyrics.locator('summary').click();
+  await expect(lyrics.locator('.selected-lyrics-caption')).toHaveText('中国語原詞の日本語訳');
+  await expect(lyrics.locator('.selected-lyrics-stanza').first()).toContainText('私の記憶は退屈な映画のよう');
+  for (const lang of ['zh','en','ja']) {
+    await lyrics.locator(`[data-lyrics-lang="${lang}"]`).click();
+    await expect(lyrics.locator('.selected-lyrics-stanza').first()).toBeVisible();
+  }
+  await page.locator('.floating-lang-btn[data-lang="en"]').click();
+  await expect(lyrics.locator('[data-lyrics-lang="ja"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#orchid [data-lyrics-lang="en"]')).toHaveAttribute('aria-pressed', 'true');
+  await lyrics.locator('summary').click();
+  const current = await page.evaluate(() => {
+    const a = window.ChronohazeShared.persistentAudioController.audio;
+    return {same:a === window.__lyricsAudioIdentity,src:a.src,time:a.currentTime,paused:a.paused};
+  });
+  expect(current.same).toBe(true);
+  expect(current.src).toBe(initial.src);
+  expect(current.time).toBeGreaterThanOrEqual(initial.time);
+  expect(current.paused).toBe(false);
+  await expect(page.locator('.selected-work .is-playing')).toHaveCount(1);
+});
