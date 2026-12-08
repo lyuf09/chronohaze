@@ -1016,77 +1016,6 @@ html:lang(en) {
   padding-top: 0;
 }
 
-.academic-updates {
-  margin-top: var(--home-space-section-gap);
-  padding: 0 40px;
-  position: relative;
-  z-index: 1;
-}
-
-.academic-updates-shell {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 22px 28px 24px;
-  border-top: 1px solid var(--home-line-mid);
-  border-bottom: 1px solid var(--home-line-mid);
-  background: rgba(242, 246, 251, 0.18);
-}
-
-.academic-updates-head h2 {
-  margin: 4px 0 16px;
-  font-family: var(--home-font-display);
-  font-size: clamp(22px, 2.2vw, 32px);
-  line-height: 1.12;
-  font-weight: 300;
-  letter-spacing: -0.02em;
-  color: var(--home-ink-strong);
-}
-
-.academic-update {
-  display: grid;
-  grid-template-columns: minmax(150px, 0.28fr) minmax(0, 1fr);
-  gap: 20px;
-  padding: 16px 18px;
-  border: 1px solid rgba(56, 64, 80, 0.12);
-  background: linear-gradient(180deg, rgba(250, 252, 255, 0.5), rgba(239, 244, 251, 0.34));
-  box-shadow: 0 9px 20px rgba(18, 23, 34, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.32);
-}
-
-.academic-update-date {
-  font-family: var(--home-font-ui);
-  font-size: 11px;
-  line-height: 1.5;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: rgba(58, 76, 106, 0.82);
-}
-
-.academic-update-content p {
-  margin: 0;
-  font-family: var(--home-font-body);
-  font-size: 13px;
-  line-height: 1.64;
-  color: var(--home-ink);
-}
-
-.academic-update-link {
-  display: inline-flex;
-  margin-top: 10px;
-  font-family: var(--home-font-ui-serif);
-  font-size: 12px;
-  line-height: 1.2;
-  letter-spacing: 0.05em;
-  color: rgba(36, 51, 76, 0.92);
-  text-decoration: underline;
-  text-decoration-color: rgba(76, 99, 137, 0.34);
-  text-underline-offset: 4px;
-}
-
-.academic-update-link:focus-visible {
-  outline: 2px solid rgba(124, 147, 184, 0.96);
-  outline-offset: 4px;
-}
-
 .identity-duality {
   max-width: 1320px;
   margin: var(--home-space-section-gap) auto 0;
@@ -1302,24 +1231,6 @@ html:lang(en) {
 
   .selected-evidence-shell {
     padding: 20px 14px 22px;
-  }
-
-  .academic-updates {
-    padding: 0 14px;
-  }
-
-  .academic-updates-shell {
-    padding: 20px 14px 22px;
-  }
-
-  .academic-update {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-    padding: 16px 14px;
-  }
-
-  .academic-update-date {
-    letter-spacing: 0.04em;
   }
 
   .selected-evidence-grid {
@@ -3012,4 +2923,19 @@ html:lang(en) .about-overlay p.about-language-note {
   .selected-writing { padding: 0 18px; }
   .selected-writing-shell { padding: 22px 18px; flex-direction: column; align-items: flex-start; gap: 16px; }
   .selected-writing-meta { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 18px; }
+}
+
+/* Academic updates: reuse the research snapshot card and heading styles. */
+.academic-update {
+  display: grid;
+  grid-template-columns: minmax(150px, .28fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  min-height: 0;
+}
+.academic-update time { letter-spacing: .04em; line-height: 1.5; }
+.academic-update p { margin: 0; }
+.academic-update .selected-evidence-link { display: inline-block; margin: 10px 0 0; padding: 0; }
+@media (max-width: 640px) {
+  .academic-update { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
