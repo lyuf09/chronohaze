@@ -150,18 +150,29 @@ test('lyric disclosure and translation switches preserve the active audio and ma
   await expect(page.locator('.selected-work .is-playing')).toHaveCount(1);
 });
 
-test('fresh private context opens Japanese lyrics on mobile with working detail links and resources', async ({ browser, baseURL }) => {
+test('fresh private context opens Japanese lyrics on mobile with working detail links and resources', async ({ browser, browserName, baseURL }) => {
   const context = await browser.newContext({ baseURL, locale: 'en-GB', viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true });
   const errors = [];
   const origin = new URL(baseURL).origin;
   const page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
-  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('console', message => {
+    if (message.type() !== 'error') return;
+    // Playwright's macOS WebKit can log missing native media-control icons.
+    // These browser-owned blob resources are unrelated to site resources.
+    if (browserName === 'webkit' && !message.location().url && /^Button failed to load, iconName = (?:invalid|pip|airplay)-placard, layoutTraits = \[MacOSLayoutTraits Inline\], src = blob:/.test(message.text())) return;
+    errors.push(message.text());
+  });
   page.on('response', response => {
     if (new URL(response.url()).origin === origin && response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
   });
   page.on('requestfailed', request => {
     const failure = request.failure()?.errorText || '';
+    // WebKit cancels metadata range requests on navigation or once it has
+    // enough metadata. Match its equivalent of Chromium's ERR_ABORTED only
+    // for media; HTTP errors and other failed resources still fail the test.
+    const isAudioRequest = request.resourceType() === 'media' || request.headers()['sec-fetch-dest'] === 'audio';
+    if (browserName === 'webkit' && isAudioRequest && /^(?:Load request cancelled|cancelled)$/.test(failure)) return;
     if (new URL(request.url()).origin === origin && !failure.includes('ERR_ABORTED')) errors.push(`${failure} ${request.url()}`);
   });
   try {

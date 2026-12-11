@@ -81,7 +81,9 @@ jobs:
       - name: Run runtime smoke (Playwright)
         env:
           CHRONOHAZE_SMOKE_PROJECTS: ${{ github.event_name == 'schedule' && 'chromium,webkit,iphone13' || 'chromium' }}
-        run: bash scripts/run_playwright_smoke.sh
+        run: |
+          python -m unittest discover -s tests -p 'test_smoke_server.py'
+          bash scripts/run_playwright_smoke.sh
 
       - name: Validate structured data JSON-LD (Playwright)
         run: bash scripts/run_playwright_structured_data_check.sh

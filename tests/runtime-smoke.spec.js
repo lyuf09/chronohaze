@@ -61,7 +61,7 @@ test("home page renders hero and player shell", async ({ page }) => {
   await expect(page.locator(".identity-panel-creative #playerShell")).toHaveCount(1);
   await expect(page.locator("#playerTime")).not.toHaveText(/^$/);
   await expect(page.locator("#selected-evidence")).toBeVisible();
-  await expect(page.locator(".selected-evidence-card")).toHaveCount(3);
+  await expect(page.locator("#selected-evidence .selected-evidence-card")).toHaveCount(3);
   await expect(
     page.locator(".selected-evidence-card > .selected-evidence-status + h3")
   ).toHaveCount(3);
