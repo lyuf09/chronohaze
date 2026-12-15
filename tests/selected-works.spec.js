@@ -37,24 +37,38 @@ test('portfolio localizes in place, exposes real metadata and preserves artist c
 
 test('three full tracks share one player, support keyboard seeking and keep playing across language changes', async ({ page }) => {
   await openPortfolio(page);
+  const audio = page.locator('.persistent-audio-element');
   for (let i = 0; i < 3; i++) {
+    const src = await page.locator('.selected-work audio').nth(i).evaluate(element => element.src);
     await player(page).nth(i).locator('button').click();
-    await expect.poll(() => page.evaluate(() => {
-      const c = window.ChronohazeShared.persistentAudioController;
-      return !!c.current && !c.audio.paused && c.audio.currentTime > .05;
-    })).toBe(true);
+    await expect.poll(() => audio.evaluate((element, expected) => (
+      element.currentSrc === expected && !element.paused && element.currentTime > .05
+    ), src)).toBe(true);
     await expect.poll(() => page.locator('audio').evaluateAll(nodes => nodes.filter(a => !a.paused).length)).toBe(1);
     await expect(page.locator('.selected-work .is-playing')).toHaveCount(1);
     await expect(page.locator('.selected-player-status').nth(i)).toHaveText('Playing');
   }
-  const duration = await page.evaluate(() => window.ChronohazeShared.persistentAudioController.audio.duration);
+  // Let the clock move away from zero so Home requests a real backward seek.
+  await expect.poll(() => audio.evaluate(element => element.currentTime)).toBeGreaterThan(1);
+  await audio.evaluate(element => {
+    element.addEventListener('seeked', () => {
+      element.dataset.testSeekTime = String(element.currentTime);
+    }, { once: true });
+  });
   await player(page).nth(2).locator('input[type=range]').press('Home');
-  for (let i = 0; i < 10; i++) await player(page).nth(2).locator('input[type=range]').press('ArrowRight');
-  await expect.poll(() => page.evaluate(() => window.ChronohazeShared.persistentAudioController.audio.currentTime)).toBeGreaterThan(duration * .008);
-  const before = await page.evaluate(() => window.ChronohazeShared.persistentAudioController.audio.currentTime);
+  await expect.poll(() => audio.evaluate(element => ({
+    seekTime: element.dataset.testSeekTime === undefined ? null : Math.round(Number(element.dataset.testSeekTime)),
+    seeking: element.seeking,
+    error: element.error?.message ?? null,
+  })), { message: 'The keyboard seek completes at the start of the track' }).toEqual({ seekTime: 0, seeking: false, error: null });
+  await expect.poll(() => audio.evaluate(element => element.currentTime), {
+    message: 'Playback advances after the seek completes',
+  }).toBeGreaterThan(.15);
+
+  const before = await audio.evaluate(element => element.currentTime);
   await page.locator('.floating-lang-btn[data-lang="ja"]').click();
   await expect(page.locator('.selected-player-status').nth(2)).toHaveText('再生中');
-  expect(await page.evaluate(() => window.ChronohazeShared.persistentAudioController.audio.currentTime)).toBeGreaterThanOrEqual(before);
+  await expect.poll(() => audio.evaluate(element => element.currentTime)).toBeGreaterThan(before);
   await player(page).nth(2).locator('button').press('Space');
   await expect.poll(() => page.evaluate(() => window.ChronohazeShared.persistentAudioController.audio.paused)).toBe(true);
   await expect(page.locator('.selected-player-status').nth(2)).toHaveText('一時停止中');
