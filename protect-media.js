@@ -4409,6 +4409,7 @@
       nextButton: nextButton,
       closeButton: closeButton,
       audio: audio,
+      buffering: true,
       current: null,
       isCollapsed: isCompactMobileAudio(),
     };
@@ -4510,9 +4511,21 @@
       navigateAdjacentTrack("next");
     });
 
-    ["play", "pause", "timeupdate", "loadedmetadata", "durationchange", "ended", "waiting", "playing", "canplay"].forEach(
+    var waitingAt = 0;
+    ["play", "pause", "timeupdate", "loadedmetadata", "durationchange", "ended", "error", "emptied", "waiting", "playing", "canplay", "seeking", "seeked"].forEach(
       function (eventName) {
-        audio.addEventListener(eventName, syncPersistentAudioDock);
+        audio.addEventListener(eventName, function () {
+          if (eventName === "emptied" || eventName === "seeking" || eventName === "waiting") {
+            waitingAt = audio.currentTime;
+            persistentAudioController.buffering = true;
+          } else if (eventName === "seeked") {
+            waitingAt = audio.currentTime;
+          } else if (eventName === "playing" || (eventName === "timeupdate" && !audio.seeking && audio.currentTime > waitingAt)) {
+            // WebKit may still report HAVE_CURRENT_DATA after playback resumes.
+            persistentAudioController.buffering = false;
+          }
+          syncPersistentAudioDock();
+        });
       }
     );
 
@@ -5039,7 +5052,7 @@
           formatDuration(current) + " / " + formatDuration(duration);
         if (portfolio) {
           var labels = getSelectedWorksCopy().status[detectPreferredLanguage()];
-          var state = !isCurrentPersistentTrack() ? "ready" : controller.audio.error ? "error" : controller.audio.ended ? "ended" : controller.audio.paused ? "paused" : controller.audio.readyState < 3 ? "loading" : "playing";
+          var state = !isCurrentPersistentTrack() ? "ready" : controller.audio.error ? "error" : controller.audio.ended ? "ended" : controller.audio.paused ? "paused" : controller.audio.seeking || controller.buffering ? "loading" : "playing";
           setAudioText(status, labels[state]);
           scrubber.setAttribute("aria-label", dict.playerProgressAria + " · " + trackData.title);
           scrubber.setAttribute("aria-valuetext", timeLabel.textContent);

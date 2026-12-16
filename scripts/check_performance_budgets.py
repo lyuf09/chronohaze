@@ -47,7 +47,7 @@ def main() -> int:
         # pointer, wheel, and pinch interactions for the protected photo viewer.
         # The Kaleidoscope album module adds a nine-track queue plus the
         # project-aware player bridge while keeping the release itself forthcoming.
-        ("protect-media.min.js", 564_000, "core frontend runtime bundle"),
+        ("protect-media.min.js", 564_500, "core frontend runtime bundle"),
         ("styles.min.css", 336_000, "global styles"),
         # Includes the compact Selected Writing entry below Research Snapshot.
         ("home.min.css", 50_000, "home page styles"),
@@ -80,7 +80,7 @@ def main() -> int:
                 ],
             # Localized article extraction and publication metadata add a small,
             # bounded cost to the shared structured-data module.
-            684_000,
+            684_500,
         ),
         ("key CSS payload", ["styles.min.css", "home.min.css"], 385_000),
     ]

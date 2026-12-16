@@ -64,6 +64,7 @@ test('three full tracks share one player, support keyboard seeking and keep play
   await expect.poll(() => audio.evaluate(element => element.currentTime), {
     message: 'Playback advances after the seek completes',
   }).toBeGreaterThan(.15);
+  await expect(page.locator('.selected-player-status').nth(2)).toHaveText('Playing');
 
   const before = await audio.evaluate(element => element.currentTime);
   await page.locator('.floating-lang-btn[data-lang="ja"]').click();
