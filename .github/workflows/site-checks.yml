@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - codex/chronohaze-webkit-diagnostics
   schedule:
     - cron: "25 7 * * *"
   workflow_dispatch:
@@ -20,7 +21,7 @@ jobs:
       group: site-checks-${{ github.ref }}
       cancel-in-progress: true
     env:
-      CHRONOHAZE_SMOKE_PROJECTS: ${{ github.event_name == 'pull_request' && 'chromium' || 'chromium,webkit,iphone13' }}
+      CHRONOHAZE_SMOKE_PROJECTS: webkit,iphone13
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -77,12 +78,14 @@ jobs:
           fi
 
       - name: Build generated data and run consistency checks
+        if: false
         run: bash scripts/check_all.sh
 
       - name: Run runtime smoke (Playwright)
         run: |
           python -m unittest discover -s tests -p 'test_smoke_server.py'
-          bash scripts/run_playwright_smoke.sh
+          bash scripts/run_playwright_smoke.sh --grep 'three full tracks' --retries=0
 
       - name: Validate structured data JSON-LD (Playwright)
+        if: false
         run: bash scripts/run_playwright_structured_data_check.sh

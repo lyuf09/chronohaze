@@ -38,6 +38,17 @@ test('portfolio localizes in place, exposes real metadata and preserves artist c
 test('three full tracks share one player, support keyboard seeking and keep playing across language changes', async ({ page }) => {
   await openPortfolio(page);
   const audio = page.locator('.persistent-audio-element');
+  const snapshot = () => audio.evaluate(a => ({
+    time: a.currentTime, paused: a.paused, ready: a.readyState, seeking: a.seeking,
+    buffered: Array.from({length: a.buffered.length}, (_, i) => [a.buffered.start(i), a.buffered.end(i)]),
+    error: a.error?.message, network: a.networkState,
+  }));
+  await audio.evaluate(a => {
+    for (const e of ['play','pause','playing','waiting','seeking','seeked','stalled','error','canplay','loadstart','suspend','emptied']) {
+      a.addEventListener(e, () => console.log('PLAYBACK EVENT', e, a.currentTime, a.readyState, a.paused));
+    }
+  });
+  page.on('console', m => { if (m.text().startsWith('PLAYBACK EVENT')) console.log(m.text()); });
   for (let i = 0; i < 3; i++) {
     const src = await page.locator('.selected-work audio').nth(i).evaluate(element => element.src);
     await player(page).nth(i).locator('button').click();
@@ -66,8 +77,13 @@ test('three full tracks share one player, support keyboard seeking and keep play
   }).toBeGreaterThan(.15);
 
   const before = await audio.evaluate(element => element.currentTime);
+  console.log('PLAYBACK before language', await snapshot());
   await page.locator('.floating-lang-btn[data-lang="ja"]').click();
-  await expect(page.locator('.selected-player-status').nth(2)).toHaveText('再生中');
+  try {
+    await expect(page.locator('.selected-player-status').nth(2)).toHaveText('再生中');
+  } finally {
+    console.log('PLAYBACK after language', await snapshot());
+  }
   await expect.poll(() => audio.evaluate(element => element.currentTime)).toBeGreaterThan(before);
   await player(page).nth(2).locator('button').press('Space');
   await expect.poll(() => page.evaluate(() => window.ChronohazeShared.persistentAudioController.audio.paused)).toBe(true);
