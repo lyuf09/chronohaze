@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27",
+  "generated_at": "2026-12-31",
   "source_glob": "music/track-*.html",
   "items": [
     {
@@ -4599,8 +4599,8 @@
     {
       "url": "music/track-seaside-town.html",
       "file": "track-seaside-town.html",
-      "title_raw": "写不下的海边小镇和你",
-      "title_clean": "写不下的海边小镇和你",
+      "title_raw": "浮游",
+      "title_clean": "浮游",
       "status": "draft",
       "creation_period": "2022年夏天",
       "subtitle": "",

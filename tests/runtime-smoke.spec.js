@@ -1707,7 +1707,7 @@ test("unreleased music pages expose no placeholder player and localize status UI
     ["music/track-10.html?lang=en", "I Can’t Fall in Love Again (恋に落ちてしまえない)"],
     ["music/track-felix.html?lang=en", "Felix"],
     ["music/track-negau.html?lang=en", "願う"],
-    ["music/track-seaside-town.html?lang=en", "写不下的海边小镇和你"],
+    ["music/track-seaside-town.html?lang=en", "mer d'étoiles"],
     ["music/track-kaleidoscope.html?lang=en", "鼓動"],
     ["music/track-the-rain-in-my-head.html?lang=en", "The rain in my head"],
   ];
@@ -2302,6 +2302,9 @@ test("album page renders cover and track links", async ({ page }) => {
   const errors = trackPageErrors(page);
   await page.goto("music/album-ipomoea-alba.html?lang=zh", { waitUntil: "domcontentloaded" });
   await waitForCriticalLoaderRelease(page);
+  await expect(
+    page.locator('.album-track-link[href="track-seaside-town.html"] .album-track-name')
+  ).toHaveText("浮游");
 
   await expect(page.locator(".album-cover img")).toBeVisible();
   await expect(page.locator(".album-authorship")).toHaveText(
@@ -2319,6 +2322,9 @@ test("album page renders cover and track links", async ({ page }) => {
 
   await page.goto("music/album-ipomoea-alba.html?lang=en", { waitUntil: "domcontentloaded" });
   await waitForCriticalLoaderRelease(page);
+  await expect(
+    page.locator('.album-track-link[href="track-seaside-town.html"] .album-track-name')
+  ).toHaveText("mer d'étoiles");
   await expect(page.locator(".album-authorship")).toHaveText(
     "Written, arranged, performed and produced by HazezZ, unless otherwise noted."
   );
