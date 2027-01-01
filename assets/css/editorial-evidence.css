@@ -6,6 +6,10 @@
   width: min(100%, 980px);
 }
 
+#selected-academic-work {
+  scroll-margin-top: 120px;
+}
+
 .academic-proof-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
@@ -149,6 +153,44 @@
 .academic-page .academic-local-link {
   color: rgba(48, 57, 75, 0.92);
   border-color: rgba(82, 94, 120, 0.26);
+}
+
+html[lang] .academic-page main .academic-evidence-list .academic-publication-byline {
+  font-size: 16px;
+}
+
+.academic-publication-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 8px 0;
+}
+
+.academic-publication-details {
+  margin: 4px 0;
+  color: var(--academic-ink);
+  font-family: var(--font-editorial-sans);
+  font-size: 14px;
+}
+
+.academic-publication-details summary {
+  width: fit-content;
+  padding: 5px 0;
+  cursor: pointer;
+}
+
+.academic-publication-details summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.academic-publication-details pre {
+  margin: 4px 0 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(75, 84, 103, 0.24);
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .projects-page:not(.academic-page) #selected-work-list .academic-evidence-list li {

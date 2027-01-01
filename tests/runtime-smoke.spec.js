@@ -2029,7 +2029,7 @@ test("cv and research pages render key faculty-entry nodes", async ({ page }) =>
   );
   await expect(cvEnglish.getByRole("link", { name: "AFP entry" }).nth(1)).toHaveAttribute(
     "href",
-    "https://isa-afp.org/entries/Submodular_Greedy.html#"
+    "https://isa-afp.org/entries/Submodular_Greedy.html"
   );
   await expect(cvEnglish.getByRole("link", { name: "Proof document" }).nth(1)).toHaveAttribute(
     "href",
@@ -2109,9 +2109,8 @@ test("cv and research pages render key faculty-entry nodes", async ({ page }) =>
   await expect(cvChinese.locator("#cv-zh-projects")).toContainText("网络结构与二阶几何");
   await expect(cvChinese.locator("#cv-zh-experience")).toContainText("数据工程实习生");
   await expect(cvChinese.locator("#cv-zh-experience")).toContainText("2025 年 6 月–7 月");
-  await expect(page.locator(".footer-copy")).toHaveText(
-    "© 2026 CHRONOHAZE。由 GitHub Pages 托管。"
-  );
+  const currentYear = await page.evaluate(() => new Date().getFullYear());
+  await expect(page.locator(".footer-copy")).toHaveText(`© ${currentYear} CHRONOHAZE。由 GitHub Pages 托管。`);
 
   await page.goto("research.html?lang=zh", { waitUntil: "domcontentloaded" });
   await waitForCriticalLoaderRelease(page);
@@ -2137,8 +2136,9 @@ test("cv and research pages render key faculty-entry nodes", async ({ page }) =>
   await expect(formalizationLine).toContainText("未发表扩展：StochasticGreedy");
   await expect(formalizationLine).toContainText("理想随机位语义、期望近似保证与预言机调用次数界");
   await expect(page.locator("#research-outputs .research-output-card")).toHaveCount(0);
-  await expect(page.locator("#research-outputs a")).toHaveText("查看代表性工作");
-  await expect(page.locator("#research-outputs a")).toHaveAttribute("href", "projects.html");
+  await expect(page.locator("#research-outputs").getByRole("link", { name: "查看代表性工作" })).toHaveAttribute(
+    "href", "projects.html"
+  );
   await expect(formalizationLine.getByRole("link", { name: "阅读当前研究记录", exact: true })).toHaveAttribute(
     "href", "post/stochasticgreedy-executable-refinement.html?lang=zh"
   );
@@ -2155,7 +2155,9 @@ test("cv and research pages render key faculty-entry nodes", async ({ page }) =>
     "How can executable selection be improved and evaluated using the established probabilistic run semantics and oracle-cost bounds?"
   );
   await expect(page.locator("#research-outputs .research-output-card")).toHaveCount(0);
-  await expect(page.locator("#research-outputs a")).toHaveText("View Selected Work");
+  await expect(page.locator("#research-outputs").getByRole("link", { name: "View Selected Work" })).toHaveAttribute(
+    "href", "projects.html"
+  );
 
   expect(errors).toEqual([]);
 });
@@ -2636,7 +2638,7 @@ test("academic page isolates languages and renders a concise academic index", as
   );
   await expect(evidence.getByRole("link", { name: "Greedy Algorithms for Cardinality-Constrained Submodular Maximization" })).toHaveAttribute(
     "href",
-    "https://isa-afp.org/entries/Submodular_Greedy.html#"
+    "https://isa-afp.org/entries/Submodular_Greedy.html"
   );
   await expect(evidence.getByRole("link", { name: "个人档案" })).toHaveAttribute("href", "cv.html");
   await expect(evidence.getByRole("link", { name: "研究陈述" })).toHaveAttribute(
@@ -2661,7 +2663,7 @@ test("academic page isolates languages and renders a concise academic index", as
   await expect(page.locator('.research-hero [data-lang-block="en"]')).toContainText(
     'Collaborative work on network structure and second-order geometry'
   );
-  await expect(evidence.locator('[data-lang-block="en"]')).toContainText("Published May 26, 2026");
+  await expect(evidence.locator('time[datetime="2026-05-26"]')).toHaveText("May 26, 2026");
   await expect(evidence.locator('[data-lang-block="en"]')).toContainText("AFP · 2026");
   await expect(evidence.locator('[data-lang-block="en"]')).toContainText("Ongoing collaborative research");
   await expect(page.locator("main")).not.toContainText("Born in 2005");
@@ -2682,6 +2684,51 @@ test("academic page isolates languages and renders a concise academic index", as
   await evidence.screenshot({
     path: `/tmp/chronohaze-academic-evidence-${testInfo.project.name}.png`,
   });
+  expect(errors).toEqual([]);
+});
+
+test("publication citations and reuse links work with the keyboard in both languages", async ({ page }) => {
+  const errors = trackPageErrors(page);
+
+  for (const labels of [
+    { lang: "zh", link: "论文引用与复用资源", cite: "引用（BibTeX）", reuse: "复用资源", index: "定理索引（JSON）" },
+    { lang: "en", link: "Publication citations and resources", cite: "Cite (BibTeX)", reuse: "Reuse resources", index: "Theorem Index (JSON)" },
+  ]) {
+    await page.goto(`research.html?lang=${labels.lang}`, { waitUntil: "domcontentloaded" });
+    await waitForCriticalLoaderRelease(page);
+    await page.getByRole("link", { name: labels.link, exact: true }).click();
+    await expect(page).toHaveURL(/academic\.html(?:\?[^#]*)?#selected-academic-work$/);
+    await waitForCriticalLoaderRelease(page);
+    await expect(page.locator("body")).toHaveAttribute("data-rendered-lang", labels.lang);
+    await expect.poll(() => page.evaluate(() => {
+      const heading = document.querySelector("#selected-academic-work h2").getBoundingClientRect();
+      const header = document.querySelector(".site-header").getBoundingClientRect();
+      return heading.top >= header.bottom && heading.bottom <= window.innerHeight;
+    })).toBe(true);
+
+    const rows = page.locator(".academic-gateway-evidence > li").filter({ has: page.locator("time") });
+    await expect(rows).toHaveCount(2);
+    for (const row of await rows.all()) {
+      await expect(row.locator("details[open]")).toHaveCount(0);
+      const cite = row.locator("summary").filter({ hasText: labels.cite });
+      await cite.focus();
+      await page.keyboard.press("Enter");
+      await expect(row.locator("pre code")).toBeVisible();
+      await expect(row.locator("pre code")).toContainText("journal = {Archive of Formal Proofs}");
+      const cff = row.getByRole("link", { name: "CITATION.cff" });
+      await expect(cff).toHaveAttribute("target", "_blank");
+      await expect(cff).toHaveAttribute("rel", "noopener noreferrer");
+
+      const reuse = row.locator("summary").filter({ hasText: labels.reuse });
+      await reuse.focus();
+      await page.keyboard.press("Space");
+      await expect(row.getByRole("link", { name: labels.index, exact: true })).toHaveAttribute(
+        "href",
+        /^https:\/\/raw\.githubusercontent\.com\/lyuf09\/.+\/main\/docs\/theorem-index\.json$/
+      );
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(2);
+  }
   expect(errors).toEqual([]);
 });
 
@@ -2713,7 +2760,7 @@ test("AFP publication status stays synchronized across work page and project his
   await expect(publishedProject).toContainText("Published in the Archive of Formal Proofs on May 26, 2026");
   await expect(publishedProject).toContainText("with feedback and guidance from Wenda Li");
   await expect(publishedProject).toContainText("Unpublished extension: StochasticGreedy");
-  await expect(publishedProject.getByRole("link", { name: "DOI", exact: true })).toHaveAttribute(
+  await expect(publishedProject.getByRole("link", { name: "Software release DOI (Zenodo)", exact: true })).toHaveAttribute(
     "href",
     "https://doi.org/10.5281/zenodo.21054718"
   );
@@ -2762,9 +2809,9 @@ test("AFP publication status stays synchronized across work page and project his
   await expect(update).toContainText("Post-publication extension");
   await expect(update.getByRole("link", { name: "AFP entry" })).toHaveAttribute(
     "href",
-    "https://isa-afp.org/entries/Submodular_Greedy.html#"
+    "https://isa-afp.org/entries/Submodular_Greedy.html"
   );
-  await expect(update.getByRole("link", { name: "DOI: 10.5281/zenodo.21054718" })).toHaveAttribute(
+  await expect(update.getByRole("link", { name: "Software release DOI (Zenodo)" })).toHaveAttribute(
     "href",
     "https://doi.org/10.5281/zenodo.21054718"
   );
@@ -2994,11 +3041,11 @@ test("the reflection leads the math archive and AFP work exposes primary evidenc
   const zhNote = page.locator('[data-lang-block="zh"]');
   await expect(zhNote.getByRole("heading", { name: "子模贪心算法形式化正式进入 AFP" })).toBeVisible();
   await expect(zhNote).toContainText("Isabelle/HOL, submodular maximization, greedy algorithms");
-  await expect(zhNote.getByRole("link", { name: "AFP entry" })).toHaveAttribute(
+  await expect(zhNote.getByRole("link", { name: "AFP 条目" })).toHaveAttribute(
     "href",
-    "https://isa-afp.org/entries/Submodular_Greedy.html#"
+    "https://isa-afp.org/entries/Submodular_Greedy.html"
   );
-  await expect(zhNote.getByRole("link", { name: "DOI: 10.5281/zenodo.21054718" })).toHaveAttribute(
+  await expect(zhNote.getByRole("link", { name: "软件版本 DOI（Zenodo）" })).toHaveAttribute(
     "href",
     "https://doi.org/10.5281/zenodo.21054718"
   );

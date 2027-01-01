@@ -38,8 +38,9 @@ SUBMODULAR_PROJECTS_STATUS_MARKERS = (
     SUBMODULAR_POST_PUBLICATION_SCOPE,
 )
 SUBMODULAR_ACADEMIC_STATUS_MARKERS = (
-    "Published May 26, 2026",
-    "approximation guarantees for classical and stateful lazy-greedy algorithms",
+    '<time datetime="2026-05-26">May 26, 2026</time>',
+    "classical deterministic greedy and its stateful lazy variant",
+    "separate stochastic greedy, oracle-cost, and experimental extensions",
 )
 SUBMODULAR_CV_STATUS_MARKERS = (
     "Feier Lyu. “Greedy Algorithms for Cardinality-Constrained Submodular Maximization.”",

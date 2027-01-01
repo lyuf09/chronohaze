@@ -84,6 +84,37 @@ test("structured data JSON-LD is parseable and page-specific types are present",
   await expectStructuredTypes(page, "post/metalcore-piano-lab.html", ["BlogPosting"]);
 });
 
+test("academic publication data agrees with the visible AFP records in both languages", async ({ page }) => {
+  const personId = "https://lyuf09.github.io/chronohaze/#person";
+  for (const lang of ["en", "zh"]) {
+    await page.goto(`academic.html?lang=${lang}`, { waitUntil: "domcontentloaded" });
+    await expect(page.locator("body")).toHaveAttribute("data-rendered-lang", lang);
+    const { parsed, payloads } = await readStructuredData(page);
+    const people = [];
+    const publications = [];
+    collectNodesByType(parsed, "Person", people);
+    collectNodesByType(payloads, "ScholarlyArticle", publications);
+    expect(people).toHaveLength(1);
+    expect(people[0]["@id"]).toBe(personId);
+    expect(people[0].sameAs).toContain("https://orcid.org/0009-0000-5670-8831");
+    expect(publications).toHaveLength(2);
+
+    for (const publication of publications) {
+      const title = page.getByRole("link", { name: publication.name, exact: true });
+      const row = page.locator(".academic-gateway-evidence > li").filter({ has: title });
+      await expect(title).toHaveAttribute("href", publication.url);
+      await expect(row.locator("time")).toHaveAttribute("datetime", publication.datePublished);
+      await expect(row.locator(`a[href="${publication.encoding.contentUrl}"]`)).toBeVisible();
+      await expect(row.locator('a[href="' + publication.sameAs + '"]')).toHaveText("DBLP");
+      expect(publication.author["@id"]).toBe(personId);
+    }
+    await expect(page.locator('meta[name="citation_title"]')).toHaveCount(0);
+    await page.locator('.academic-proof-links a[href^="research.html"]').click();
+    await expect(page).toHaveURL(/research\.html/);
+    await expect(page.locator("#academic-publications-data")).toHaveCount(0);
+  }
+});
+
 test("bilingual research posts expose one localized BlogPosting with real metadata", async ({ page }) => {
   const cases = [
     {
